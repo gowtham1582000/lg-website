@@ -1,0 +1,55 @@
+<section class="hero" #hero [class.paused]="!inView() || theater()" aria-roledescription="carousel" aria-label="Limat Studio games">
+  <!-- backgrounds: all stacked, the active one fades in and drifts -->
+  <div class="bg video" [class.on]="cur() === 0">
+    <video #bgVideo src="assets/images/youme-loop.mp4" muted loop playsinline preload="auto"
+           poster="assets/images/youme-loop-poster.jpg"></video>
+  </div>
+  <div class="bg daya" [class.on]="cur() === 1"><span class="seal" aria-hidden="true"><i>?</i></span></div>
+  <div class="bg realm" [class.on]="cur() === 2"></div>
+  <div class="shade"></div>
+
+  <!-- film opening: the bars part once on load -->
+  <div class="bar top"></div><div class="bar bottom"></div>
+
+  @for (c of [chapters[cur()]]; track c.id) {
+    <div class="copy" aria-live="polite" [style.--d]="first() ? '1.2s' : '0s'">
+      <div class="lbl kicker"><i></i>{{ c.kicker }}</div>
+      <h1 class="disp">
+        @for (line of c.lines; track $index) {
+          <span class="line"><span [style.animation-delay.ms]="(first() ? 1300 : 150) + $index * 120">
+            @for (p of parts(line); track $index) { @if (p.hi) { <em>{{ p.t }}</em> } @else { <span>{{ p.t }}</span> } }
+          </span></span>
+        }
+      </h1>
+      <p>{{ c.copy }}</p>
+      <a class="lm-btn primary lbl" [href]="'#' + c.cta" (click)="act(c, $event)">
+        @if (c.cta === 'reel') { <span class="play" aria-hidden="true"></span> }
+        {{ c.ctaLabel }} <span class="arr">→</span>
+      </a>
+    </div>
+  }
+
+  <!-- chapter strip: replaces "scroll to enter" -->
+  <nav class="chapters" aria-label="Choose a game">
+    @for (c of chapters; track c.id; let i = $index) {
+      <button type="button" class="chap" [class.on]="i === cur()" [attr.aria-current]="i === cur()" (click)="go(i)">
+        <span class="lbl num">0{{ i + 1 }}</span>
+        <span class="disp name">{{ c.kicker.split(' · ')[0] }}</span>
+        <span class="track">
+          @if (i === cur()) {
+            <span class="fill" [style.animation-duration.s]="c.seconds" (animationend)="next($event)"></span>
+          }
+        </span>
+      </button>
+    }
+  </nav>
+  <div class="lbl sign">Limat Studio · India<br><span class="tamil">யாதும் ஊரே யாவரும் கேளிர்</span></div>
+</section>
+
+@if (theater()) {
+  <div class="theater" role="dialog" aria-modal="true" aria-label="You and Me trailer">
+    <button type="button" class="close lbl" (click)="theater.set(false)">Close ✕</button>
+    <video #reel src="assets/images/youme-trailer.mp4" controls playsinline></video>
+  </div>
+}
+

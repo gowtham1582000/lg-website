@@ -1,0 +1,23 @@
+<!-- Daya Pass: a teaser that reveals nothing about the game -->
+<section class="daya" id="daya-pass">
+  <div class="file reveal">
+    <div class="lbl stamp">Classified · Limat internal</div>
+    <div class="lbl kicker"><i></i>Next from Limat</div>
+    <h2 class="disp">Daya Pass</h2>
+    <dl>
+      @for (row of dossier; track row.k) {
+        <div class="row">
+          <dt class="lbl">{{ row.k }}</dt>
+          @if (row.v) {
+            <dd>{{ row.v }}</dd>
+          } @else {
+            <dd class="redact" aria-label="Redacted"><span aria-hidden="true">{{ bars(row.w!) }}</span></dd>
+          }
+        </div>
+      }
+    </dl>
+    <p>We can't tell you what it is yet. We can tell you it's ours, and it's close.</p>
+    <a class="lm-btn lbl" routerLink="/contact">Hear it first <span class="arr">→</span></a>
+  </div>
+  <div class="seal" aria-hidden="true"><span><i>?</i></span></div>
+</section>

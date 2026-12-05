@@ -71,9 +71,9 @@ export class ThreeDViewerComponent implements OnInit, AfterViewInit, OnDestroy {
     directionalLight.castShadow = true;
     this.scene.add(directionalLight);
 
-    const pointLight = new THREE.PointLight(0x00f2fe, 2, 10);
+    const pointLight = new THREE.PointLight(0xf79009, 2, 10);
     pointLight.position.set(-5, 5, -5);
-    this.scene.add(pointLight);
+    this.scene.add(pointLight);1
 
     // Handle Resize
     window.addEventListener('resize', this.onWindowResize.bind(this));

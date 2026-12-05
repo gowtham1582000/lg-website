@@ -1,140 +1,31 @@
-<app-video-slider></app-video-slider>
-
-<section class="ancient-intro">
-
-  <!-- BACKGROUND -->
-  <div class="stone-bg"></div>
-  <div class="embers"></div>
-
-  <!-- BOW & ARROW EFFECT -->
-  <div class="arrow-path">
-    <span class="arrow"></span>
-  </div>
-
-  <!-- CONTENT GRID -->
-  <div class="intro-grid">
-
-    <!-- IMAGE SIDE -->
-    <div class="visual-panel">
-      <img src="../../assets/images/limat studio image (1).png" alt="Ancient Warrior">
-    </div>
-
-    <!-- TEXT SIDE -->
-    <div class="story-panel">
-      <p class="tamil-inscription inscription-line">
-        <span class="ancient">
-          𑀬𑀸𑀢𑀼𑀫𑁆 𑀊𑀭𑁂 𑀬𑀸𑀯𑀭𑀼𑀫𑁆 𑀓𑁂𑀮𑀺𑀭𑁆
-        </span>
-        <span class="modern">
-          யாதும் ஊரே யாவரும் கேளிர்
-        </span>
-      </p>
-
-      <h2 class="section-title">
-        LIMAT STUDIO
-      </h2>
-
-      <p class="studio-desc">
-        LIMAT STUDIO is a next-generation game development studio focused on creating high-quality AAA games rooted in
-        deep worldbuilding, strong narratives, and immersive gameplay systems.
-        <br>
-        This is not a story that is told.
-        It is a world that reveals itself!
-      </p>
-
-      <div class="divider"></div>
-      <h3 class="game-title">
-        THE FORGOTTEN REALM
-      </h3>
-
-      <p class="game-desc">
-        we are crafting an original game universe inspired by the spirit and philosophy of ancient Tamil civilization.
-        An ancient open-world warriors game where every blade has memory,
-        every temple has a secret, and every war changes the land.
-      </p>
-      <ul class="features">
-        <li>⚔️ Living Weapons & Combat Legacy</li>
-        <li>🏹 A World Shaped by War</li>
-        <li>🔥 Sacred Lands & Hidden Truths</li>
-        <li>🛕 Living ancient Tamil world</li>
-      </ul>
-
-      <!-- CTA AREA -->
-      <div class="cta-area">
-
-        <button class="cta" *ngIf="!showComingSoon" (click)="openComingSoon()">
-          BEGIN THE SAGA
-        </button>
-
-        <div class="coming-soon-text" *ngIf="showComingSoon">
-          <span class="rune">❖</span>
-          <span class="text">THE SAGA AWAKENS SOON....</span>
-          <span class="rune">❖</span>
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<app-video-scroll-expand></app-video-scroll-expand>
-<app-split-service-reveal></app-split-service-reveal>
-
-<section class="saga-chronicles">
-  <div class="chronicle-card">
-    <div class="card-bg" style="background-image:url('/assets/images/final-attempt.png')"></div>
-    <div class="card-overlay"></div>
-    <div class="card-content">
-      <div class="card-tag">MYTH & REALITY</div>
-      <h2 class="title">Where Myth and Reality Intertwine</h2>
-      <p>
-        The game world is shaped by the echoes of powerful rulers, legendary beings, and forces that exist between
-        belief and reality. History and myth coexist as living influences.
-      </p>
-      <div class="card-footer">
-        <span class="rune">❖</span>
-        <span class="action">EXPLORE THE VOID</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="chronicle-card">
-    <div class="card-bg" style="background-image:url('/assets/images/queen%20of%20tirent.png')"></div>
-    <div class="card-overlay"></div>
-    <div class="card-content">
-      <div class="card-tag">ANCIENT LEGACY</div>
-      <h2 class="title">A Civilization Reimagined</h2>
-      <p>
-        Explore expansive lands filled with towering cities and sacred spaces. Inspired by ancient architecture, the
-        world feels both authentic and otherworldly.
-      </p>
-      <div class="card-footer">
-        <span class="rune">❖</span>
-        <span class="action">ENTER THE TEMPLE</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="chronicle-card">
-    <div class="card-bg" style="background-image:url('/assets/images/yazli.png')"></div>
-    <div class="card-overlay"></div>
-    <div class="card-content">
-      <div class="card-tag">LIVING WORLD</div>
-      <h2 class="title">A Living, Breathing World</h2>
-      <p>
-        Decisions ripple across political and cultural layers. The player is not just part of the story — they become a
-        force that reshapes it.
-      </p>
-      <div class="card-footer">
-        <span class="rune">❖</span>
-        <span class="action">SHAPE THE FUTURE</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<app-three-d-viewer></app-three-d-viewer>
-
+<app-cinematic-hero></app-cinematic-hero>
+<app-saga-particles></app-saga-particles>
 <app-top-services></app-top-services>
+<app-game-spotlights id="games"></app-game-spotlights>
+<!-- Video expansion: off for now. Put it back with VideoScrollExpandComponent in home-component.ts imports. -->
+<!-- <app-video-scroll-expand></app-video-scroll-expand> -->
+<app-split-service-reveal id="realm"></app-split-service-reveal>
+
+<app-particle-worlds></app-particle-worlds>
+
+
+<section class="studio" aria-labelledby="studio-title">
+  <span class="watermark" aria-hidden="true">யாதும் ஊரே</span>
+  <div class="studio-inner reveal">
+    <div class="lbl kicker"><i></i>Limat Studio · India</div>
+    <h2 id="studio-title">Made in India.<br><em>Built for the world.</em></h2>
+    <p class="desc">A next-generation game studio building worlds with deep lore, strong stories and play that pulls you in.
+      This is not a story that is told. It is a world that reveals itself.</p>
+
+    <dl class="facts">
+      <div><dt>02</dt><dd class="lbl">Mobile games in development</dd></div>
+      <div><dt>01</dt><dd class="lbl">Open world in the making</dd></div>
+      <div><dt>2025</dt><dd class="lbl">Founded in India</dd></div>
+    </dl>
+
+    <div class="ctas">
+      <a class="lm-btn primary lbl" routerLink="/team">Meet the team <span class="arr">→</span></a>
+      <a class="lm-btn lbl" routerLink="/contact">Work with us <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
