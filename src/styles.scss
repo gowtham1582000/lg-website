@@ -17,7 +17,16 @@ $z-accent-red: #ff003c;
   /* Limat palette, sampled from the butterfly reference: wing orange, burnt edge, gold, brown-black */
   --lm-primary: #f79009;
   --lm-deep: #3a1606;
-  --lm-black: #070403;
+  --lm-black: #2e1309;      /* site background: warm burnt brown, from the butterfly's deep tone */
+  --lm-raise: #3c1a0b;      /* panels and cards */
+  --lm-line: #5e2e16;       /* rules and borders */
+  --lm-line-soft: #4a2311;
+  /* light bands: champagne gold paper, mocha ink */
+  --lm-paper: #f4d9a0;      /* champagne gold */
+  --lm-ink: #5b4632;        /* mocha brown */
+  --lm-ink-soft: #6b5440;
+  --lm-paper-line: #d9bc84;
+  --lm-burnt: #af4913;
   --lm-accent: #ecc642;
   --lm-display: "Tenor Sans", sans-serif;
   --lm-label: "Chakra Petch", sans-serif;
@@ -43,7 +52,7 @@ html body {
   padding: 0;
   width: 100%;
   height: 100%;
-  background-color: var(--bg-dark);
+  background-color: var(--lm-black);
   color: var(--text-main);
   font-family: 'Rajdhani', sans-serif;
   overflow-x: clip; // hidden breaks position:sticky in the hero

@@ -7,7 +7,9 @@ const VERT = /* glsl */ `
 
 const FRAG = /* glsl */ `
   uniform sampler2D uA; uniform sampler2D uB; uniform float uT; uniform float uTime;
+  uniform vec2 uSA; uniform vec2 uSB;   // per-image cover scale: images keep their own aspect
   varying vec2 vUv;
+  vec2 cover(vec2 uv, vec2 s) { return (uv - .5) * s + .5; }
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float noise(vec2 p) {
     vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
@@ -15,15 +17,15 @@ const FRAG = /* glsl */ `
   }
   float fbm(vec2 p) { float v = 0., a = .5; for (int i = 0; i < 5; i++) { v += a * noise(p); p *= 2.03; a *= .5; } return v; }
   void main() {
-    if (uT <= 0.) { gl_FragColor = vec4(texture2D(uA, vUv).rgb, 1.); return; }   // at rest: the image, untouched
-    if (uT >= 1.) { gl_FragColor = vec4(texture2D(uB, vUv).rgb, 1.); return; }
+    if (uT <= 0.) { gl_FragColor = vec4(texture2D(uA, cover(vUv, uSA)).rgb, 1.); return; }   // at rest: the image, untouched
+    if (uT >= 1.) { gl_FragColor = vec4(texture2D(uB, cover(vUv, uSB)).rgb, 1.); return; }
     // an ember-burn edge sweeps left to right; behind it is the next image
     float n = fbm(vUv * vec2(4., 2.6) + uTime * .05) * .55 + vUv.x * .45;
     float edge = uT * 1.25 - .12;
     float d = n - edge;
     float glow = smoothstep(.045, 0., abs(d));
     vec2 warp = vec2(0., glow * .006);
-    vec3 a = texture2D(uA, vUv + warp).rgb, b = texture2D(uB, vUv - warp).rgb;
+    vec3 a = texture2D(uA, cover(vUv + warp, uSA)).rgb, b = texture2D(uB, cover(vUv - warp, uSB)).rgb;
     vec3 c = mix(b, a, smoothstep(-.012, .012, d));
     c += glow * glow * vec3(1., .45, .04) * .9 + smoothstep(.01, 0., abs(d)) * vec3(1., .8, .45) * .8;
     gl_FragColor = vec4(c, 1.);
@@ -38,13 +40,14 @@ const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math
   styleUrl: './saga-particles.component.scss',
 })
 export class SagaParticlesComponent {
+  // You & Me: only what is public (trailer lines, store copy).
   readonly saga = [
-    { tag: 'Myth & reality', title: 'Where myth and reality intertwine', img: 'assets/images/web/realm-myth.jpg',
-      text: 'Shaped by the echoes of powerful rulers, legendary beings and forces between belief and reality. History and myth live side by side.' },
-    { tag: 'Ancient legacy', title: 'A civilisation reimagined', img: 'assets/images/web/realm-queen.jpg',
-      text: 'Towering cities and sacred spaces, inspired by ancient architecture: authentic and otherworldly at once.' },
-    { tag: 'Living world', title: 'A living, breathing world', img: 'assets/images/web/realm-yazli.jpg',
-      text: 'Decisions ripple across political and cultural layers. You are not just part of the story; you reshape it.' },
+    { tag: 'One player, two souls', title: 'Two souls. One player.', img: 'assets/images/you%26me5.png',
+      text: 'A story told in light and shadow. You control both of them, one at a time. Neither gets through alone.' },
+    { tag: 'Light & shadow', title: 'Two worlds, mirrored', img: 'assets/images/youme-shot-31.jpg',
+      text: 'One world above, its reflection below. What you do in one is felt in the other. Trust your shadow.' },
+    { tag: 'Still connected', title: 'Apart, never alone', img: 'assets/images/youme-shot-97.jpg',
+      text: 'Levels turn, tilt and fall away beneath you. Every moment matters, until the two of them meet.' },
   ];
 
   private section = viewChild.required<ElementRef<HTMLElement>>('section');
@@ -85,14 +88,24 @@ export class SagaParticlesComponent {
       });
       const mat = new THREE.ShaderMaterial({
         vertexShader: VERT, fragmentShader: FRAG, depthTest: false,
-        uniforms: { uA: { value: texs[0] }, uB: { value: texs[1] }, uT: { value: 0 }, uTime: { value: 0 } },
+        uniforms: { uA: { value: texs[0] }, uB: { value: texs[1] }, uT: { value: 0 }, uTime: { value: 0 },
+                    uSA: { value: new THREE.Vector2(1, 1) }, uSB: { value: new THREE.Vector2(1, 1) } },
       });
       const geo = new THREE.PlaneGeometry(2, 2);
       const scene = new THREE.Scene();
       scene.add(new THREE.Mesh(geo, mat));
       const camera = new THREE.Camera();
 
-      const resize = () => renderer.setSize(art.clientWidth, art.clientHeight, false);
+      // cover-fit scale for each image in the current box
+      let scales = imgs.map(() => new THREE.Vector2(1, 1));
+      const resize = () => {
+        renderer.setSize(art.clientWidth, art.clientHeight, false);
+        const box = art.clientWidth / Math.max(1, art.clientHeight);
+        scales = imgs.map(im => {
+          const a = im.naturalWidth / im.naturalHeight;
+          return a > box ? new THREE.Vector2(box / a, 1) : new THREE.Vector2(1, a / box);
+        });
+      };
       resize();
       const ro = new ResizeObserver(resize); ro.observe(art);
 
@@ -114,6 +127,8 @@ export class SagaParticlesComponent {
         const i = Math.min(1, Math.floor(prog));
         mat.uniforms['uA'].value = texs[i];
         mat.uniforms['uB'].value = texs[i + 1];
+        mat.uniforms['uSA'].value = scales[i];
+        mat.uniforms['uSB'].value = scales[i + 1];
         mat.uniforms['uT'].value = reduce ? Math.round(prog - i) : prog - i;
         mat.uniforms['uTime'].value = t / 1000;
         renderer.render(scene, camera);

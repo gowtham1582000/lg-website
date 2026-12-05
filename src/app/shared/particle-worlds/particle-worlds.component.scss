@@ -1,13 +1,13 @@
 :host { display: block; font-family: var(--lm-body); color: #fff; }
 
 /* Tall section with a sticky stage: the scroll distance drives the morph. */
-.worlds { position: relative; height: 340vh; background: var(--lm-black); border-top: 1px solid #1d1510; }
+.worlds { position: relative; height: 260vh; background: var(--lm-black); border-top: 1px solid var(--lm-line-soft); }
 .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .stage ::ng-deep canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 .vignette {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(7, 4, 3, .85) 100%);
+  background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(46, 19, 9, .85) 100%);
 }
 
 .cap {
@@ -28,7 +28,7 @@
 .no-gl .progress, .no-gl .vignette { display: none; }
 
 @media (max-width: 768px) {
-  .worlds { height: 300vh; }
+  .worlds { height: 240vh; }
   .cap { bottom: 10vh; }
   .progress { display: none; }
 }

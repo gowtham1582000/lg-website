@@ -13,7 +13,7 @@
 .bg.realm { background-image: url('/assets/images/hero%20and%20demon%20god%20face%20off%202.png'); }
 .bg.daya {
   background: radial-gradient(ellipse at 70% 45%, rgba(247, 144, 9, .35), transparent 55%),
-              repeating-linear-gradient(135deg, #0b0806 0 18px, #170b03 18px 36px);
+              repeating-linear-gradient(135deg, #381707 0 18px, #43200d 18px 36px);
   display: grid; place-items: center;
 }
 .seal {
@@ -75,26 +75,9 @@ p { color: #c9c9c9; margin: 20px 0 30px; font-size: 15px; line-height: 1.7; max-
   .close:hover { border-color: var(--lm-primary); }
 }
 
-/* games */
 .accent { color: var(--lm-accent); } .red { color: var(--lm-primary); } .muted { color: #777; }
-.games { padding: 140px 6vw 160px; background: var(--lm-black); }
-.games .head { display: flex; justify-content: space-between; align-items: end; border-bottom: 1px solid #222; padding-bottom: 20px; margin-bottom: 50px; }
-.games .head h2 { font-size: clamp(40px, 5vw, 80px); margin: 0; }
-.grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
-.gcard { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #111; }
-.gcard .im { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
-.gcard .im.youme { background-image: url('/assets/images/you%26me5.png'); }
-.gcard:hover .im { transform: scale(1.06); }
-.gcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .9), transparent 55%); }
-.gcard .t { position: absolute; left: 28px; bottom: 26px; z-index: 2; }
-.gcard .t b { display: block; font-size: clamp(30px, 3.4vw, 54px); margin-top: 8px; font-weight: 400; }
-.gcard.locked .im { background: repeating-linear-gradient(135deg, #0d0a08 0 14px, #170b03 14px 28px); }
-.seal-sm { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; }
-.seal-sm span { width: 110px; height: 110px; border: 1px solid var(--lm-primary); transform: rotate(45deg); display: grid; place-items: center; }
-.seal-sm i { transform: rotate(-45deg); font-style: normal; color: var(--lm-primary); font-size: 30px; }
 
 @media (max-width: 768px) {
-  .grid { grid-template-columns: 1fr; }
   .sign { display: none; }
   .copy { bottom: 22vh; }
   .chapters { gap: 4vw; }

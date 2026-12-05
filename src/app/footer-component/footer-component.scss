@@ -2,7 +2,7 @@
 $ease: cubic-bezier(.2, .8, .2, 1);
 
 .foot {
-  position: relative; overflow: hidden; padding: 140px 6vw 0; border-top: 1px solid #1d1510;
+  position: relative; overflow: hidden; padding: 64px 6vw 0; border-top: 1px solid var(--lm-line-soft);
   background: radial-gradient(ellipse at 50% 120%, rgba(247, 144, 9, .18), transparent 60%), var(--lm-black);
 }
 
@@ -11,18 +11,18 @@ $ease: cubic-bezier(.2, .8, .2, 1);
 .kicker { color: var(--lm-accent); display: flex; align-items: center; gap: 14px; i { width: 34px; height: 1px; background: var(--lm-primary); } }
 h2 {
   font-family: var(--lm-display); font-weight: 400; text-transform: uppercase; letter-spacing: .02em;
-  font-size: clamp(38px, 5.4vw, 92px); line-height: .95; margin: 22px 0 40px;
+  font-size: clamp(32px, 4vw, 64px); line-height: .95; margin: 16px 0 28px;
   em { font-style: normal; color: var(--lm-primary); }
 }
 
 /* ---------- columns ---------- */
 .fcols {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr); gap: 40px;
-  margin-top: 110px; padding: 44px 0; border-top: 1px solid #2a211b; border-bottom: 1px solid #2a211b;
+  margin-top: 44px; padding: 30px 0; border-top: 1px solid var(--lm-line); border-bottom: 1px solid var(--lm-line);
 }
-.head { color: var(--lm-accent); display: block; margin-bottom: 20px; }
-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-a { color: #e8e1d8; text-decoration: none; }
+.head { color: var(--lm-accent); display: block; margin-bottom: 14px; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+a { color: #f3e6d6; text-decoration: none; }
 li a {
   font-size: 17px; display: inline-flex; align-items: center; overflow: hidden;
   span { position: relative; transition: color .35s, transform .45s $ease; }
@@ -36,7 +36,7 @@ li a {
     &::before { width: 26px; opacity: 1; }
   }
 }
-.fcol p { color: #bdb6ad; line-height: 1.8; font-size: 15px; margin: 0; }
+.fcol p { color: #dcc6ae; line-height: 1.8; font-size: 15px; margin: 0; }
 .coords { margin-top: 14px !important; color: rgba(255, 255, 255, .35) !important; }
 .motto { text-align: right; align-self: end;
   .tamil { font-family: 'Noto Serif Tamil', serif; font-size: clamp(20px, 1.8vw, 28px); color: var(--lm-primary); line-height: 1.4; }
@@ -45,10 +45,14 @@ li a {
 /* ---------- giant wordmark: an outline, set on fire under the cursor ---------- */
 .wordmark {
   --mx: -400px; --my: -400px;
-  position: relative; margin: 30px -1vw -4.2vw; line-height: .8; user-select: none;
-  font-family: var(--lm-display); font-size: 24.5vw; letter-spacing: -.01em; text-align: center;
+  position: relative; margin: 18px -1vw 0; padding-bottom: .8vw; line-height: .82; user-select: none;
+  font-family: var(--lm-display); font-size: 17vw; letter-spacing: -.01em; text-align: center;
   span { display: block; }
-  .stroke { color: transparent; -webkit-text-stroke: 1px rgba(247, 144, 9, .35); }
+  .stroke {
+    background: linear-gradient(180deg, rgba(247, 144, 9, .55) 0%, rgba(175, 73, 19, .28) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: 1px rgba(247, 144, 9, .8);
+  }
   .fire {
     position: absolute; inset: 0;
     background: linear-gradient(180deg, #ecc642 0%, #f79009 45%, #af4913 100%);
@@ -61,18 +65,18 @@ li a {
 /* ---------- base bar ---------- */
 .base {
   position: relative; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
-  padding: 26px 0 30px; border-top: 1px solid #2a211b; color: rgba(255, 255, 255, .45); background: var(--lm-black);
+  padding: 18px 0 20px; border-top: 1px solid var(--lm-line); color: rgba(255, 255, 255, .45); background: var(--lm-black);
 }
 .up {
-  background: none; border: 1px solid #3a2c22; color: #e8e1d8; padding: 12px 18px; cursor: pointer; font: inherit;
+  background: none; border: 1px solid var(--lm-line); color: #f3e6d6; padding: 12px 18px; cursor: pointer; font: inherit;
   display: inline-flex; gap: 10px; align-items: center; transition: border-color .3s, color .3s;
   span { transition: transform .4s $ease; }
   &:hover, &:focus-visible { border-color: var(--lm-primary); color: var(--lm-primary); span { transform: translateY(-4px); } }
 }
 
 @media (max-width: 900px) {
-  .foot { padding-top: 100px; }
-  .fcols { grid-template-columns: 1fr 1fr; margin-top: 70px; }
+  .foot { padding-top: 56px; }
+  .fcols { grid-template-columns: 1fr 1fr; margin-top: 36px; }
   .motto { grid-column: 1 / -1; text-align: left; }
   .base { justify-content: flex-start; }
 }

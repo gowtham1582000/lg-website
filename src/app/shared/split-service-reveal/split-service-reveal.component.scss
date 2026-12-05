@@ -3,7 +3,8 @@
 /* Tall section + sticky stage: the scroll distance drives the doors. Only transform and
    opacity animate, so the browser can run it on the compositor without repainting. */
 .faceoff {
-  position: relative; height: 240vh; background: var(--lm-black);
+  --part: 62%;   /* how far each door slides open */
+  position: relative; height: 200vh; background: var(--lm-black);
   view-timeline-name: --faceoff;
 }
 .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
@@ -13,10 +14,10 @@
   .kicker { color: var(--lm-accent); display: inline-flex; align-items: center; gap: 14px; i { width: 34px; height: 1px; background: var(--lm-primary); } }
   .title { font-family: var(--lm-display); font-weight: 400; font-size: clamp(40px, 6vw, 96px); line-height: .94; margin: 22px 0 0; text-transform: uppercase; letter-spacing: .02em; }
   .title em { font-style: normal; color: var(--lm-primary); }
-  .description { font-size: 16px; color: #bdb6ad; line-height: 1.8; margin: 26px auto 0; max-width: 560px; }
+  .description { font-size: 16px; color: #dcc6ae; line-height: 1.8; margin: 26px auto 0; max-width: 560px; }
   .stats {
-    display: flex; margin: 44px 0 0; border-top: 1px solid #2a211b; border-bottom: 1px solid #2a211b;
-    > div { flex: 1; padding: 20px 10px; & + div { border-left: 1px solid #2a211b; } }
+    display: flex; margin: 44px 0 0; border-top: 1px solid var(--lm-line); border-bottom: 1px solid var(--lm-line);
+    > div { flex: 1; padding: 20px 10px; & + div { border-left: 1px solid var(--lm-line); } }
     dt { color: var(--lm-primary); }
     dd { margin: 8px 0 0; font-family: var(--lm-display); font-size: clamp(20px, 2vw, 30px); text-transform: uppercase; }
   }
@@ -26,7 +27,7 @@
 .door {
   position: absolute; top: 0; bottom: 0; width: 56%; z-index: 2; overflow: hidden; will-change: transform;
   img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7, 4, 3, .75), transparent 40%); }
+  &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(46, 19, 9, .75), transparent 40%); }
   .name { position: absolute; bottom: 6vh; z-index: 1; color: var(--lm-accent); }
 }
 .left  { left: 0;  clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%); img { object-position: 40% 20%; } .name { left: 6vw; } }
@@ -48,8 +49,8 @@
   .seam  { animation-name: seam-out;   animation-range: contain 0% contain 25%; }
   .copy  { animation-name: copy-in;    animation-range: contain 15% contain 50%; }
 }
-@keyframes part-left  { to { transform: translateX(-62%) rotate(-2deg) scale(.96); } }
-@keyframes part-right { to { transform: translateX(62%) rotate(2deg) scale(.96); } }
+@keyframes part-left  { to { transform: translateX(calc(-1 * var(--part))) rotate(-2deg) scale(.96); } }
+@keyframes part-right { to { transform: translateX(var(--part)) rotate(2deg) scale(.96); } }
 @keyframes seam-out   { 60% { opacity: 1; } to { opacity: 0; transform: translateX(-50%) rotate(7deg) scaleY(1.4); } }
 @keyframes copy-in    { from { opacity: 0; transform: scale(.94); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 
@@ -66,6 +67,7 @@
 }
 
 @media (max-width: 768px) {
+  .faceoff { --part: 100%; }   /* narrow screens: the copy is full width, so the doors clear it completely */
   .door { width: 60%; }
   .door .name { display: none; }
   .copy .stats dd { font-size: 18px; }

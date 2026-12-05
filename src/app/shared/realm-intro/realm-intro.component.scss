@@ -62,7 +62,7 @@ h2 {
 .in .inscription, .in .kicker { opacity: 1; transform: none; transition-delay: .3s; }
 .in .desc { opacity: 1; transform: none; transition-delay: .9s; }
 .in .cta, .in .soon { opacity: 1; transform: none; transition-delay: 1.4s; }
-.desc { color: #bdb6ad; line-height: 1.8; font-size: 16px; max-width: 520px; margin: 24px 0 0; }
+.desc { color: #dcc6ae; line-height: 1.8; font-size: 16px; max-width: 520px; margin: 24px 0 0; }
 
 .inscription {
   position: relative; display: inline-grid; margin: 0 0 30px; cursor: default; outline: none;
@@ -79,7 +79,7 @@ h2 {
 }
 .relic {
   --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
-  position: relative; padding: 22px 22px 20px; border: 1px solid #2a211b; background: rgba(29, 20, 14, .45);
+  position: relative; padding: 22px 22px 20px; border: 1px solid var(--lm-line); background: rgba(29, 20, 14, .45);
   transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d;
   transition: transform .5s $ease, border-color .4s, opacity .8s ease, translate .8s $ease;
   opacity: 0; translate: 0 22px;
@@ -91,7 +91,7 @@ h2 {
   &:hover::before { opacity: 1; }
   .num { color: var(--lm-primary); display: block; }
   b { display: block; font-family: var(--lm-display); font-weight: 400; text-transform: uppercase; font-size: 18px; letter-spacing: .03em; margin-top: 14px; transform: translateZ(24px); }
-  small { display: block; color: #9f978d; font-size: 13.5px; line-height: 1.6; margin-top: 8px; transform: translateZ(14px); }
+  small { display: block; color: #bfa58c; font-size: 13.5px; line-height: 1.6; margin-top: 8px; transform: translateZ(14px); }
 }
 .in .relic { opacity: 1; translate: 0 0; transition-delay: calc(1s + var(--i) * .1s); }
 .in .relic:hover { transition-delay: 0s; }

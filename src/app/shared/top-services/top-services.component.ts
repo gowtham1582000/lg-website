@@ -7,30 +7,31 @@ import { Component, signal } from '@angular/core';
   styleUrls: ['./top-services.component.scss']
 })
 export class TopServicesComponent {
+  // You & Me, told through its gameplay. Only what is public: trailer lines and store copy.
   readonly services = [
     {
-      title: 'Game art & visual development',
-      description: 'We craft immersive worlds through concept art, environments and visuals that define the soul of the game.',
-      image: 'assets/images/web/svc-art.jpg',
-      tags: ['PC', 'Console', 'Mobile'],
+      title: 'One player, two souls',
+      description: 'You control both characters, one at a time. Neither of them gets through alone.',
+      image: 'assets/images/youme-shot-12.jpg',
+      tags: ['Mobile', 'Single player', '2026'],
     },
     {
-      title: 'Animation & technical art',
-      description: 'We bring characters and systems to life with fluid animation and optimised technical artistry.',
-      image: 'assets/images/web/svc-animation.jpg',
-      tags: ['Real-time', 'Cinematic', 'Gameplay'],
+      title: 'Light and shadow',
+      description: 'Two mirrored worlds, one above the other. What happens in one is felt in the other. Trust your shadow.',
+      image: 'assets/images/youme-shot-31.jpg',
+      tags: ['Mirrored worlds', 'Light', 'Shadow'],
     },
     {
-      title: 'Game design & development',
-      description: 'We design and build gameplay where mechanics, story and player choice merge seamlessly.',
-      image: 'assets/images/web/svc-design.jpg',
-      tags: ['Unity', 'Unreal', 'Custom engine'],
+      title: 'Question gravity',
+      description: 'Levels turn, tilt and fall away beneath you. Read the world, time your move, find a way through.',
+      image: 'assets/images/youme-shot-72.jpg',
+      tags: ['Turning levels', 'Timing', 'Puzzles'],
     },
     {
-      title: 'Web & digital platforms',
-      description: 'We design and develop modern, responsive websites that deliver performance, clarity and a seamless experience.',
-      image: 'assets/images/web/svc-web.jpg',
-      tags: ['Angular', 'Git', 'UI/UX'],
+      title: 'Still apart, still connected',
+      description: 'A quiet story of two characters, told in light and shadow. Every moment matters.',
+      image: 'assets/images/youme-shot-97.jpg',
+      tags: ['Story', 'Atmosphere', 'Connection'],
     },
   ];
 

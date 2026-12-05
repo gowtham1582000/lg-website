@@ -1,13 +1,13 @@
 :host { display: block; font-family: var(--lm-body); color: #fff; }
 
 /* Tall section, sticky stage. 420vh: each artwork holds for a long stretch of scroll. */
-.saga { position: relative; height: 420vh; background: var(--lm-black); }
+.saga { position: relative; height: 360vh; background: var(--lm-black); }
 .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 
 /* the artwork, drawn at its real resolution */
 .art {
   position: absolute; right: 6vw; top: 50%; transform: translateY(-50%);
-  width: min(56vw, calc((100vh - 220px) * 1.5)); aspect-ratio: 3 / 2;
+  width: min(56vw, calc((100vh - 220px) * 16 / 9)); aspect-ratio: 16 / 9;
   box-shadow: 0 40px 120px rgba(0, 0, 0, .7), 0 0 80px rgba(247, 144, 9, .08);
   .poster, ::ng-deep canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
 }
@@ -28,7 +28,7 @@
     font-family: var(--lm-display); font-weight: 400; text-transform: uppercase; letter-spacing: .02em;
     font-size: clamp(28px, 3.2vw, 54px); line-height: .98; margin: 18px 0 0;
   }
-  p { color: #cfc7bd; line-height: 1.8; font-size: 16px; margin: 22px 0 0; }
+  p { color: #e6d3bf; line-height: 1.8; font-size: 16px; margin: 22px 0 0; }
   .still { display: none; }
 }
 .cap:first-of-type { opacity: 1; }
@@ -45,12 +45,12 @@
 .no-gl .stage { position: relative; height: auto; padding: 0 6vw 140px; display: grid; gap: 70px; }
 .no-gl .art, .no-gl .ticks { display: none; }
 .no-gl .cap { position: static; margin: 0; width: auto; opacity: 1 !important; transform: none !important; visibility: visible !important;
-  .still { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 24px; } }
+  .still { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 24px; } }
 
 @media (max-width: 900px) {
-  .saga { height: 380vh; }
+  .saga { height: 320vh; }
   .art { left: 6vw; right: 6vw; top: 96px; width: auto; transform: none; }
-  .cap { top: auto; bottom: 11vh; margin: 0; left: 6vw; right: 6vw; width: auto;
+  .cap { top: calc(96px + 88vw * 9 / 16 + 44px); bottom: auto; margin: 0; left: 6vw; right: 6vw; width: auto;
     h3 { font-size: clamp(26px, 7vw, 40px); } p { font-size: 14px; line-height: 1.65; margin-top: 12px; } }
   .ticks { bottom: 5vh; }
 }

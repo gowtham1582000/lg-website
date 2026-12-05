@@ -1,7 +1,6 @@
 <header class="lm-header">
   <a class="logo disp" routerLink="/" (click)="open.set(false)">Limat<b>.</b></a>
   <div class="navr">
-    <span class="lbl lang">EN / த</span>
     <button class="burger" type="button" [attr.aria-expanded]="open()" aria-controls="lm-menu" (click)="toggle()">
       <span class="lbl">{{ open() ? 'Close' : 'Menu' }}</span>
       <span class="ico" [class.x]="open()"><i></i><i></i></span>

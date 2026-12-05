@@ -6,51 +6,29 @@ h2 em { font-style: normal; color: var(--lm-primary); }
 
 
 /* ---------- You & Me ---------- */
-.ym { padding: 140px 6vw 120px; }
-.intro { max-width: 760px; }
-.intro p { color: #bdb6ad; font-size: 16px; line-height: 1.8; margin-top: 24px; max-width: 520px; }
-
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 70px; }
-.shot {
-  position: relative; margin: 0; overflow: hidden; aspect-ratio: 16 / 10; background: #111;
-  &.wide { grid-column: 1 / -1; aspect-ratio: 21 / 8; }
-  img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1), filter .6s; filter: saturate(.9); }
-  &:hover img { transform: scale(1.05); filter: saturate(1.1); }
-  &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7, 4, 3, .85), transparent 45%); pointer-events: none; }
-  figcaption { position: absolute; left: 22px; bottom: 18px; z-index: 1; display: flex; gap: 14px; color: #fff; span { color: var(--lm-primary); } }
-}
-
-.pillars {
-  list-style: none; padding: 0; margin: 90px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw;
-  li { border-top: 1px solid #2a211b; padding-top: 26px; }
-  .num { color: var(--lm-primary); }
-  h3 { font-size: clamp(22px, 2vw, 32px); margin: 14px 0 12px; font-weight: 400; }
-  p { color: #9d958c; line-height: 1.7; font-size: 15px; margin: 0; }
-}
-
 /* ---------- Daya Pass ---------- */
 .daya {
-  position: relative; overflow: hidden; padding: 150px 6vw; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 6vw;
+  position: relative; overflow: hidden; padding: 100px 6vw; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 6vw;
   background: radial-gradient(ellipse at 75% 50%, rgba(247, 144, 9, .16), transparent 55%),
-              repeating-linear-gradient(135deg, #0b0806 0 18px, #120903 18px 36px);
-  border-top: 1px solid #1d1510; border-bottom: 1px solid #1d1510;
+              repeating-linear-gradient(135deg, #381707 0 18px, #43200d 18px 36px);
+  border-top: 1px solid var(--lm-line-soft); border-bottom: 1px solid var(--lm-line-soft);
 }
 .file { position: relative; max-width: 620px; }
 .stamp {
   position: absolute; top: -56px; right: 0; color: var(--lm-primary); border: 1px solid var(--lm-primary);
   padding: 8px 14px; transform: rotate(4deg); opacity: .85;
 }
-dl { margin: 40px 0 30px; border-top: 1px solid #2a211b; }
-.row { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #2a211b; align-items: center; }
-dt { color: #8a8178; }
+dl { margin: 40px 0 30px; border-top: 1px solid var(--lm-line); }
+.row { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--lm-line); align-items: center; }
+dt { color: #b39880; }
 dd { margin: 0; font-size: 17px; }
 .redact span {
   display: inline-block; color: transparent; letter-spacing: -.05em; user-select: none;
-  background: linear-gradient(90deg, #1a120c 0%, #2b1c10 40%, #1a120c 80%) 0 0 / 300% 100%;
+  background: linear-gradient(90deg, #4a2311 0%, #6b3418 40%, #4a2311 80%) 0 0 / 300% 100%;
   animation: scan 3.5s linear infinite;
 }
 @keyframes scan { to { background-position: -300% 0; } }
-.daya p { color: #bdb6ad; line-height: 1.8; max-width: 440px; margin: 0 0 30px; }
+.daya p { color: #dcc6ae; line-height: 1.8; max-width: 440px; margin: 0 0 30px; }
 
 .seal {
   justify-self: center; width: min(32vw, 380px); aspect-ratio: 1; display: grid; place-items: center;
@@ -64,8 +42,7 @@ dd { margin: 0; font-size: 17px; }
 @keyframes breathe { 50% { box-shadow: 0 0 140px rgba(247, 144, 9, .35), inset 0 0 80px rgba(247, 144, 9, .14); } }
 
 @media (max-width: 900px) {
-  .gallery, .pillars, .daya { grid-template-columns: 1fr; }
-  .shot.wide { aspect-ratio: 16 / 10; }
+  .daya { grid-template-columns: 1fr; }
   .seal { width: 60vw; order: -1; }
   .stamp { position: static; display: inline-block; margin-bottom: 24px; }
 }

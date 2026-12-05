@@ -7,10 +7,10 @@
 
   /* two halves, so the finish can part the screen like letterbox bars */
   .half {
-    position: absolute; left: 0; right: 0; height: 50.5%; background: #070403; z-index: 0;
+    position: absolute; left: 0; right: 0; height: 50.5%; background: var(--lm-black); z-index: 0;
     transition: transform 1.1s cubic-bezier(.76, 0, .24, 1) 1s;
-    &.top { top: 0; background: radial-gradient(ellipse at 50% 100%, rgba(247, 144, 9, .1), transparent 60%), #070403; }
-    &.bottom { bottom: 0; background: radial-gradient(ellipse at 50% 0%, rgba(247, 144, 9, .1), transparent 60%), #070403; }
+    &.top { top: 0; background: radial-gradient(ellipse at 50% 100%, rgba(247, 144, 9, .1), transparent 60%), var(--lm-black); }
+    &.bottom { bottom: 0; background: radial-gradient(ellipse at 50% 0%, rgba(247, 144, 9, .1), transparent 60%), var(--lm-black); }
   }
   &.done .half.top { transform: translateY(-100%); }
   &.done .half.bottom { transform: translateY(100%); }
@@ -130,5 +130,5 @@ a, button, [role="button"], .interactive {
   position: relative;
   z-index: 1;
   min-height: 100vh;
-  background: #0a0a0a;
+  background: var(--lm-black);
 }
