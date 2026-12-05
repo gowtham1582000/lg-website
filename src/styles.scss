@@ -14,7 +14,15 @@ $z-accent-red: #ff003c;
 @import 'leaflet/dist/leaflet.css';
 
 :root {
-  --primary: #ff003c;
+  /* Limat palette, sampled from the butterfly reference: wing orange, burnt edge, gold, brown-black */
+  --lm-primary: #f79009;
+  --lm-deep: #3a1606;
+  --lm-black: #070403;
+  --lm-accent: #ecc642;
+  --lm-display: "Tenor Sans", sans-serif;
+  --lm-label: "Chakra Petch", sans-serif;
+  --lm-body: "Tenor Sans", sans-serif;
+  --primary: #f79009;
   --secondary: #00f3ff;
   --bg-dark: #050505;
   --bg-panel: #121212;
@@ -38,7 +46,7 @@ html body {
   background-color: var(--bg-dark);
   color: var(--text-main);
   font-family: 'Rajdhani', sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip; // hidden breaks position:sticky in the hero
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -72,7 +80,7 @@ h1, h2, h3, h4, h5, h6 {
 
   &:hover {
     background: var(--primary);
-    box-shadow: 0 0 20px rgba(255, 0, 60, 0.5);
+    box-shadow: 0 0 20px rgba(247, 144, 9, 0.5);
   }
 }
 
@@ -365,3 +373,24 @@ button:hover ~ .neural-pulse {
   50% { transform: scale(1.2); opacity: 0.4; }
   100% { transform: scale(1); opacity: 0.8; }
 }
+
+/* Limat type: shared by header, menu and hero */
+.disp { font-family: var(--lm-display); font-weight: 400; letter-spacing: .02em; text-transform: uppercase; }
+.lbl { font-family: var(--lm-label); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.lm-btn {
+  display: inline-flex; align-items: center; gap: 14px; padding: 16px 26px; color: #fff; text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, .35); position: relative; overflow: hidden; z-index: 0;
+  &.primary { background: var(--lm-primary); border-color: var(--lm-primary); color: #0a0503; }
+  &::before { content: ""; position: absolute; inset: 0; background: var(--lm-accent); transform: translateY(101%); transition: transform .45s cubic-bezier(.7, 0, .2, 1); z-index: -1; }
+  &:hover, &:focus-visible { color: #000; }
+  &:hover::before, &:focus-visible::before { transform: none; }
+  .arr { display: inline-block; transition: transform .3s; }
+  &:hover .arr { transform: translateX(6px); }
+}
+
+/* Scroll reveal with no JS; browsers without scroll timelines just show the content. */
+@supports (animation-timeline: view()) {
+  .reveal { animation: lm-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+@keyframes lm-reveal { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }

@@ -1,58 +1,36 @@
-<section class="carousel-section" #carouselContainer 
-        (mouseenter)="pauseAutoRotate()" 
-        (mouseleave)="resumeAutoRotate()">
-  
-  <div class="carousel-header">
-    <span class="service-tag">OTHER SERVICES</span>
-    <h2 class="section-title">Forging Worlds, Crafting Legends</h2>
-  </div>
+<section class="services" aria-labelledby="svc-title">
+  <header class="head reveal">
+    <div class="lbl kicker"><i></i>What we do</div>
+    <h2 id="svc-title">Forging worlds.<br><em>Crafting legends.</em></h2>
+  </header>
 
-  <div class="carousel-stage">
-    <div class="carousel-track">
-      @for (service of services; track service.id; let i = $index) {
-        <div class="carousel-card" [class.active]="i === currentIndex()">
-          <div class="card-inner">
-            <div class="card-image">
-              <img [src]="service.image" [alt]="service.title">
-              <div class="image-overlay"></div>
-            </div>
-            
-            <div class="card-content">
-              <div class="service-number">{{ service.id }}</div>
-              <h3 class="service-title">{{ service.title }}</h3>
-              <p class="service-desc">{{ service.description }}</p>
-              
-              <div class="tag-list">
-                @for (tag of service.tags; track tag) {
-                  <span class="tag">{{ tag }}</span>
-                }
-              </div>
-
-              <button class="explore-btn">
-                <span>EXPLORE</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </button>
+  <div class="body">
+    <ol class="list">
+      @for (s of services; track s.title; let i = $index) {
+        <li>
+          <button type="button" class="row" [class.on]="i === active()" [attr.aria-expanded]="i === active()"
+                  (mouseenter)="active.set(i)" (focus)="active.set(i)" (click)="active.set(i)">
+            <span class="lbl num">0{{ i + 1 }}</span>
+            <span class="title">{{ s.title }}</span>
+            <span class="arr" aria-hidden="true">→</span>
+          </button>
+          <div class="detail" [class.on]="i === active()">
+            <div class="inner">
+              <p>{{ s.description }}</p>
+              <ul class="tags">
+                @for (t of s.tags; track t) { <li class="lbl">{{ t }}</li> }
+              </ul>
             </div>
           </div>
-        </div>
+        </li>
       }
-    </div>
-  </div>
+    </ol>
 
-  <div class="carousel-controls">
-    <div class="carousel-dots">
-      @for (service of services; track service.id; let i = $index) {
-        <button class="dot" [class.active]="i === currentIndex()" (click)="goToSlide(i)">
-          <span class="dot-inner"></span>
-        </button>
+    <div class="preview" aria-hidden="true">
+      @for (s of services; track s.title; let i = $index) {
+        <img [src]="s.image" alt="" loading="lazy" decoding="async" [class.on]="i === active()">
       }
+      <span class="lbl count">0{{ active() + 1 }} / 0{{ services.length }}</span>
     </div>
-  </div>
-
-  <div class="active-service-info" *ngIf="services[currentIndex()]">
-    <div class="info-number">{{ services[currentIndex()].id }}</div>
-    <div class="info-title">{{ services[currentIndex()].title }}</div>
   </div>
 </section>

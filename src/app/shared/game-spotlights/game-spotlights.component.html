@@ -1,0 +1,51 @@
+<!-- You & Me -->
+<section class="ym" id="you-and-me">
+  <header class="intro reveal">
+    <div class="lbl kicker"><i></i>01 — You &amp; Me · Mobile · 2026</div>
+    <h2 class="disp">Two worlds.<br><em>One</em> connection.</h2>
+    <p>One player, two characters, one at a time. Guide them through mirrored worlds of light and shadow that turn and fall apart around them.</p>
+  </header>
+
+  <div class="gallery">
+    @for (s of shots; track s.src; let i = $index) {
+      <figure class="shot reveal" [class.wide]="i === 0">
+        <img [src]="s.src" [alt]="'You & Me gameplay: ' + s.cap" loading="lazy" decoding="async">
+        <figcaption class="lbl"><span>0{{ i + 1 }}</span>{{ s.cap }}</figcaption>
+      </figure>
+    }
+  </div>
+
+  <ol class="pillars">
+    @for (p of pillars; track p.title; let i = $index) {
+      <li class="reveal">
+        <span class="lbl num">0{{ i + 1 }}</span>
+        <h3 class="disp">{{ p.title }}</h3>
+        <p>{{ p.text }}</p>
+      </li>
+    }
+  </ol>
+</section>
+
+<!-- Daya Pass: a teaser that reveals nothing about the game -->
+<section class="daya" id="daya-pass">
+  <div class="file reveal">
+    <div class="lbl stamp">Classified · Limat internal</div>
+    <div class="lbl kicker"><i></i>02 — Next from Limat</div>
+    <h2 class="disp">Daya Pass</h2>
+    <dl>
+      @for (row of dossier; track row.k) {
+        <div class="row">
+          <dt class="lbl">{{ row.k }}</dt>
+          @if (row.v) {
+            <dd>{{ row.v }}</dd>
+          } @else {
+            <dd class="redact" aria-label="Redacted"><span aria-hidden="true">{{ bars(row.w!) }}</span></dd>
+          }
+        </div>
+      }
+    </dl>
+    <p>We can't tell you what it is yet. We can tell you it's ours, and it's close.</p>
+    <a class="lm-btn lbl" routerLink="/contact">Hear it first <span class="arr">→</span></a>
+  </div>
+  <div class="seal" aria-hidden="true"><span><i>?</i></span></div>
+</section>

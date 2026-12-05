@@ -2,27 +2,18 @@
   <div class="container-fluid">
     <div class="row align-items-center">
       <div class="col-lg-5 order-2 order-lg-1">
-        <div class="content-wrapper" data-aos="fade-right">
-          <h2 class="section-title">Experience Our <span class="highlight">3D Character</span></h2>
+        <div class="content-wrapper reveal">
+          <div class="lbl kicker"><i></i>The Forgotten Realm · Character study</div>
+          <h2 class="section-title">Meet a warrior.<br><em>Up close.</em></h2>
           <p class="section-description">
-            Interact with our high-fidelity 3D model. Rotate, zoom, and explore every detail from every angle. 
-            Built with cutting-edge WebGL technology for a seamless immersive experience.
+            A real-time look at one of our characters, rendered live in your browser. Turn him around, lean in, and see
+            the detail we put into every piece of armour.
           </p>
-          <div class="features">
-            <div class="feature-item">
-              <i class="bi bi-arrow-repeat"></i>
-              <span>360° Full Rotation</span>
-            </div>
-            <div class="feature-item">
-              <i class="bi bi-zoom-in"></i>
-              <span>Interactive Zoom</span>
-            </div>
-            <div class="feature-item">
-              <i class="bi bi-lightning-fill"></i>
-              <span>Real-time Rendering</span>
-            </div>
-          </div>
-          <button class="btn btn-primary custom-btn mt-4">Learn More</button>
+          <ol class="features">
+            <li><span class="lbl">01</span>360° rotation</li>
+            <li><span class="lbl">02</span>Zoom into every detail</li>
+            <li><span class="lbl">03</span>Rendered in real time</li>
+          </ol>
         </div>
       </div>
       <div class="col-lg-7 order-1 order-lg-2">
@@ -30,8 +21,8 @@
           <div #rendererContainer class="renderer-container">
             <!-- Three.js Canvas will be injected here -->
             <div class="controls-hint">
-              <span><i class="bi bi-hand-index-thumb"></i> Drag to Rotate</span>
-              <span><i class="bi bi-mouse"></i> Scroll to Zoom</span>
+              <span class="lbl">Drag to rotate</span>
+              <span class="lbl">Scroll to zoom</span>
             </div>
           </div>
           <div class="viewer-decorations">

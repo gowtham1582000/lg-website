@@ -1,49 +1,28 @@
-<section class="split-reveal-section" #section>
-  <div class="background-texture"></div>
-  
-  <div class="cards-stack" #cardsStack>
-    <div class="card card-1" #card1>
-      <img src="../../../assets/images/villan og.png" alt="Card 1">
-      <div class="card-overlay"></div>
-    </div>
-    <div class="card card-2" #card2>
-      <img src="../../../assets/images/OG HERO (1).png" alt="Card 2">
-      <div class="card-overlay"></div>
-    </div>
-  </div>
-
-  <div class="content-reveal" #content>
-    <div class="content-inner">
-      <div class="tag">// Player-Driven Destiny</div>
-      <h2 class="title">GAME<br><span class="highlight">OVERVIEW</span></h2>
+<section class="faceoff" #section aria-labelledby="overview-title">
+  <div class="stage">
+    <div class="copy">
+      <div class="lbl kicker"><i></i>The Forgotten Realm · Game overview<i></i></div>
+      <h2 class="title" id="overview-title">A living world.<br><em>Not a retelling.</em></h2>
       <p class="description">
-        An ambitious next-generation action RPG built as a living world — where myth, history, and imagination converge.
-
-Set within a vast ancient-inspired realm, the game blends deep narrative design, dynamic combat, and open-world exploration to create an experience that feels timeless yet limitless.
-<br><br>
-This is not a retelling of history.
-It is a reimagining of its spirit.
+        A next-generation action RPG where myth, history and imagination meet. Deep narrative, dynamic combat and an
+        open world that feels timeless: not a retelling of history, but a reimagining of its spirit.
       </p>
-      <div class="stats">
-        <!-- <div class="stat-item">
-          <span class="val">100+</span>
-          <span class="lbl">TITLES</span>
-        </div>
-        <div class="stat-item">
-          <span class="val">UE5</span>
-          <span class="lbl">ENGINE</span>
-        </div> -->
-        <div class="stat-item">
-          <span class="val">AAA</span>
-          <span class="lbl">TIER</span>
-        </div>
-      </div>
-      <!-- <button class="explore-btn">VIEW_PORTFOLIO</button> -->
+      <dl class="stats">
+        <div><dt class="lbl">Genre</dt><dd>Action RPG</dd></div>
+        <div><dt class="lbl">World</dt><dd>Open</dd></div>
+        <div><dt class="lbl">Ambition</dt><dd>AAA</dd></div>
+      </dl>
     </div>
-  </div>
 
-  <!-- <div class="scroll-status">
-    <div class="line"></div>
-    <span>DECRYPTING_DATA</span>
-  </div> -->
+    <!-- two halves of one face-off; they part to reveal the copy -->
+    <div class="door left">
+      <img src="assets/images/web/realm-villain.jpg" alt="The demon god of The Forgotten Realm" loading="lazy" decoding="async">
+      <span class="lbl name">The demon god</span>
+    </div>
+    <div class="door right">
+      <img src="assets/images/web/realm-hero.jpg" alt="The hero of The Forgotten Realm" loading="lazy" decoding="async">
+      <span class="lbl name">The hero</span>
+    </div>
+    <div class="seam" aria-hidden="true"></div>
+  </div>
 </section>

@@ -1,0 +1,41 @@
+<section class="realm" #section aria-labelledby="realm-title">
+  <div class="blade-col">
+    <span class="vert lbl" aria-hidden="true">The Forgotten Realm · Open world</span>
+    <figure class="blade">
+      <img src="assets/images/web/realm-warrior.jpg" alt="A warrior of The Forgotten Realm" loading="lazy" decoding="async">
+      <i class="gleam" aria-hidden="true"></i>
+    </figure>
+    <i class="cut-line" aria-hidden="true"></i>
+  </div>
+
+  <div class="story">
+    <p class="inscription" tabindex="0" aria-label="யாதும் ஊரே யாவரும் கேளிர் — every land is ours, every person our kin">
+      <span class="ancient" aria-hidden="true">𑀬𑀸𑀢𑀼𑀫𑁆 𑀊𑀭𑁂 𑀬𑀸𑀯𑀭𑀼𑀫𑁆 𑀓𑁂𑀮𑀺𑀭𑁆</span>
+      <span class="modern" aria-hidden="true">யாதும் ஊரே யாவரும் கேளிர்</span>
+    </p>
+    <div class="lbl kicker"><i></i>The Forgotten Realm</div>
+    <h2 id="realm-title">
+      <span class="ln"><span>Every blade</span></span>
+      <span class="ln"><span>has memory.</span></span>
+      <span class="ln"><em>Every temple,</em></span>
+      <span class="ln"><em>a secret.</em></span>
+    </h2>
+    <p class="desc">An original open-world warrior saga inspired by the spirit and philosophy of ancient Tamil civilisation, where every war changes the land.</p>
+
+    <ol class="relics">
+      @for (r of relics; track r.name; let i = $index) {
+        <li class="relic" [style.--i]="i" (pointermove)="tilt($event)" (pointerleave)="untilt($event)">
+          <span class="lbl num">0{{ i + 1 }}</span>
+          <b>{{ r.name }}</b>
+          <small>{{ r.note }}</small>
+        </li>
+      }
+    </ol>
+
+    @if (!soon()) {
+      <button type="button" class="lm-btn primary lbl cta" (click)="soon.set(true)">Begin the saga <span class="arr">→</span></button>
+    } @else {
+      <p class="soon lbl" role="status">The saga awakens soon.</p>
+    }
+  </div>
+</section>

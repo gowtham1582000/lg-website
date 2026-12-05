@@ -1,117 +1,79 @@
 @use "sass:math";
 
+/* ---------- Loader: dust becomes the mark ---------- */
 .gate-intro {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #050505;
-  z-index: 10000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
+  position: fixed; inset: 0; z-index: 10000; overflow: hidden; color: #fff;
+  display: grid; place-items: center;
 
-  .loader-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3rem;
-    width: 100%;
-    max-width: 400px;
-    padding: 2rem;
+  /* two halves, so the finish can part the screen like letterbox bars */
+  .half {
+    position: absolute; left: 0; right: 0; height: 50.5%; background: #070403; z-index: 0;
+    transition: transform 1.1s cubic-bezier(.76, 0, .24, 1) 1s;
+    &.top { top: 0; background: radial-gradient(ellipse at 50% 100%, rgba(247, 144, 9, .1), transparent 60%), #070403; }
+    &.bottom { bottom: 0; background: radial-gradient(ellipse at 50% 0%, rgba(247, 144, 9, .1), transparent 60%), #070403; }
   }
+  &.done .half.top { transform: translateY(-100%); }
+  &.done .half.bottom { transform: translateY(100%); }
 
-  .logo-container {
-    position: relative;
-    width: 180px;
-    height: 180px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    .loader-logo {
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      z-index: 2;
-      filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
-      animation: logoBreath 4s ease-in-out infinite;
-    }
-
-    .logo-glow {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
-      z-index: 1;
-      animation: glowPulse 4s ease-in-out infinite;
+  .embers {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    i {
+      position: absolute; bottom: -10px; width: calc(3px * var(--s)); height: calc(3px * var(--s)); border-radius: 50%;
+      background: #f79009; box-shadow: 0 0 8px 2px rgba(247, 144, 9, .6); opacity: 0;
+      animation: ember linear infinite;
     }
   }
+  &.done .embers { opacity: 0; transition: opacity .5s; }
 
-  .loader-status {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-
-    .progress-bar {
-      width: 100%;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 1px;
-      overflow: hidden;
-      position: relative;
-
-      .fill {
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 100%;
-        width: 0%;
-        background: linear-gradient(90deg, transparent, #d4af37, transparent);
-        background-size: 200% 100%;
-        animation: shimmer 2s linear infinite;
-        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
-      }
-    }
-
-    .progress-percent {
-      font-family: 'Space Mono', monospace;
-      color: #d4af37;
-      font-size: 0.85rem;
-      letter-spacing: 0.2em;
-      opacity: 0.8;
-      text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
-    }
+  .gate-frame {
+    position: absolute; inset: 28px; z-index: 1; pointer-events: none; transition: opacity .4s;
+    i { position: absolute; width: 26px; height: 26px; border: 0 solid rgba(247, 144, 9, .55); }
+    .tl { left: 0; top: 0; border-width: 1px 0 0 1px; } .tr { right: 0; top: 0; border-width: 1px 1px 0 0; }
+    .bl { left: 0; bottom: 0; border-width: 0 0 1px 1px; } .br { right: 0; bottom: 0; border-width: 0 1px 1px 0; }
   }
+  &.done .gate-frame { opacity: 0; }
 
-  &.open {
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.8s ease, visibility 0.8s;
+  .gate-center { position: relative; z-index: 2; display: grid; justify-items: center; gap: 26px; padding: 0 6vw; text-align: center; margin-top: 30vh; }
+
+  .dust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+  .inscription {
+    margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; min-height: 1.6em;
+    .word { display: inline-grid; }
+    .ancient, .modern { grid-area: 1 / 1; transition: opacity .7s, transform .7s, filter .7s; }
+    .ancient { font-family: 'Noto Sans Brahmi', serif; font-size: 20px; color: rgba(236, 198, 66, .75); letter-spacing: .06em; }
+    .modern { font-family: 'Noto Serif Tamil', serif; font-size: 20px; color: #f79009; opacity: 0; transform: translateY(8px); filter: blur(4px); }
+    .lit .ancient { opacity: 0; transform: translateY(-8px); filter: blur(4px); }
+    .lit .modern { opacity: 1; transform: none; filter: none; }
   }
+  .translation { margin: -12px 0 0; color: rgba(255, 255, 255, .35); }
+  &.done .gate-center .inscription, &.done .translation { opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s; }
+
+  .gate-foot {
+    position: absolute; left: 6vw; right: 6vw; bottom: 7vh; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end;
+    transition: opacity .4s;
+    .brand { color: rgba(255, 255, 255, .5); b { color: #f79009; } }
+    .count { display: grid; justify-items: end; gap: 6px; }
+    .num { font-family: var(--lm-display); font-weight: 400; font-size: clamp(44px, 6vw, 84px); line-height: .9; color: #fff; font-variant-numeric: tabular-nums; }
+    small { color: #ecc642; }
+  }
+  &.done .gate-foot { opacity: 0; }
 }
 
-@keyframes logoBreath {
-  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3)); }
-  50% { transform: scale(1.05); filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.6)); }
+@keyframes ember {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: .9; }
+  100% { transform: translate(40px, -105vh); opacity: 0; }
 }
 
-@keyframes glowPulse {
-  0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
-  50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.2); }
+@media (prefers-reduced-motion: reduce) {
+  .gate-intro .embers i { animation: none !important; }
+  .gate-intro .half { transition: none; }
+  .gate-intro.done { opacity: 0; transition: opacity .4s; }
 }
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+@media (max-width: 768px) {
+  .gate-intro .gate-frame { inset: 14px; }
+  .gate-intro .inscription .ancient, .gate-intro .inscription .modern { font-size: 17px; }
 }
 
 .background-grid {

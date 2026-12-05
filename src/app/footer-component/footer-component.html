@@ -1,82 +1,46 @@
-<footer class="ancient-footer">
-  <div class="footer-bg-wrap">
-    <div class="footer-bg-image"></div>
-
-    <div class="parchment-overlay"></div>
-    <div class="ancient-vignette"></div>
+<footer class="foot" aria-labelledby="foot-title">
+  <div class="call">
+    <div class="lbl kicker"><i></i>Next chapter</div>
+    <h2 id="foot-title">Every world begins<br>with a <em>conversation.</em></h2>
+    <a class="lm-btn primary lbl" routerLink="/contact">Talk to the studio <span class="arr">→</span></a>
   </div>
 
-
-  <div class="ornate-footer-divider">
-    <div class="diamond-node">❖</div>
-    <div class="flourish-line"></div>
+  <div class="fcols">
+    <nav class="fcol" aria-label="Footer">
+      <span class="lbl head">Explore</span>
+      <ul>
+        @for (l of explore; track l.label) {
+          <li><a [href]="l.path + (l.fragment ? '#' + l.fragment : '')" (click)="go(l, $event)"><span>{{ l.label }}</span></a></li>
+        }
+      </ul>
+    </nav>
+    <div class="fcol">
+      <span class="lbl head">Follow</span>
+      <ul>
+        @for (s of social; track s) {
+          <li><a href="#" (click)="$event.preventDefault()"><span>{{ s }}</span></a></li>
+        }
+      </ul>
+    </div>
+    <div class="fcol">
+      <span class="lbl head">Studio</span>
+      <p>Limat Studio<br>Chennai, Tamil Nadu<br>India</p>
+      <p class="lbl coords">13.08° N · 80.27° E</p>
+    </div>
+    <div class="fcol motto">
+      <p class="tamil" lang="ta">யாதும் ஊரே யாவரும் கேளிர்</p>
+      <p class="lbl">Every land is ours · every person our kin</p>
+    </div>
   </div>
 
-    <div class="container footer-content">
-      <div class="row">
-        <div class="col-lg-3 col-md-6 mb-3">
-          <div class="ancient-footer-block">
-            <span class="ancient-tag">𑀮𑀺𑀫𑀢𑁆 𑀢𑀼𑀢𑀺𑀬𑀸</span>
-            <h4 class="ancient-title">LIMAT STUDIO</h4>
-            <p class="ancient-text">
-              The journey is not about reaching an ending, it's about becoming part of a legacy. <br><br>
-              Play the Legacy - Shape the World !
-            </p>
-            <div class="ancient-social-links">
-              <a href="#" class="relic-link">𝕏</a>
-              <a href="#" class="relic-link">IG</a>
-              <a href="#" class="relic-link">DC</a>
-            </div>
-          </div>
-        </div>
-  
-        <div class="col-lg-2 col-md-6 mb-3">
-          <div class="ancient-footer-block">
-            <span class="ancient-tag">EXPLORE</span>
-            <ul class="scroll-links">
-              <li><a routerLink="/" class="active">HOME</a></li>
-              <li><a routerLink="/about">ABOUT US</a></li>
-              <li><a routerLink="/team">TEAM</a></li>
-              <li><a routerLink="/contact">CONTACT</a></li>
-            </ul>
-          </div>
-        </div>
-  
-        <div class="col-lg-3 col-md-6 mb-3">
-          <div class="ancient-footer-block">
-            <span class="ancient-tag">SUBSCRIBE FOR LATEST NEWS</span>
-            <div class="ancient-contact">
-              <div class="ancient-input-wrap">
-                <input type="email" placeholder="ENTER_MAIL_ID">
-                <button class="ancient-send-btn">📜</button>
-              </div>
-              <p class="ancient-status">STATUS: <span class="active">ACTIVE</span></p>
-            </div>
-          </div>
-        </div>
-  
-        <div class="col-lg-4 col-md-6 mb-3">
+  <div class="wordmark" aria-hidden="true" (pointermove)="glow($event)">
+    <span class="stroke">LIMAT</span>
+    <span class="fire">LIMAT</span>
+  </div>
 
-        <div class="ancient-footer-block center-align">
-          <div class="monolith-seal">
-            <div class="seal-inner">
-              <div class="seal-text-circle">
-                <span class="top-arc">LIMAT STUDIO</span>
-                <span class="bottom-arc">EST. 2026</span>
-              </div>
-              <div class="seal-center">❖</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ancient-footer-bottom">
-      <div class="footer-bottom-divider"></div>
-      <div class="bottom-content">
-        <div class="copyright">© 2026 // LIMAT STUDIO // ALL_RIGHTS_RESERVED</div>
-        <div class="coords"> 13.1600° N and 80.3000° E // CHENNAI_INDIA</div>
-      </div>
-    </div>
+  <div class="base">
+    <span class="lbl">© {{ year }} Limat Studio · All rights reserved</span>
+    <span class="lbl">Made in Chennai, for the world</span>
+    <button type="button" class="lbl up" (click)="top()">Back to top <span>↑</span></button>
   </div>
 </footer>

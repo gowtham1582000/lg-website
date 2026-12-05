@@ -1,0 +1,12 @@
+<section class="worlds" #section aria-label="How we build">
+  <div class="stage" #stage>
+    <div class="vignette" aria-hidden="true"></div>
+    @for (s of stages; track $index) {
+      <div class="cap" #cap>
+        <div class="lbl kicker"><i></i>{{ s.kicker }}</div>
+        <h2>{{ s.line }}<br><em>{{ s.em }}</em></h2>
+      </div>
+    }
+    <div class="lbl progress" aria-hidden="true">Scroll</div>
+  </div>
+</section>

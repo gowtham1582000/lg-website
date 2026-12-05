@@ -1,0 +1,74 @@
+:host { display: block; font-family: var(--lm-body); color: #fff; background: var(--lm-black); }
+
+.kicker { color: var(--lm-accent); display: flex; align-items: center; gap: 14px; i { width: 34px; height: 1px; background: var(--lm-primary); } }
+h2 { font-size: clamp(42px, 6vw, 104px); line-height: .92; margin: 22px 0 0; }
+h2 em { font-style: normal; color: var(--lm-primary); }
+
+
+/* ---------- You & Me ---------- */
+.ym { padding: 140px 6vw 120px; }
+.intro { max-width: 760px; }
+.intro p { color: #bdb6ad; font-size: 16px; line-height: 1.8; margin-top: 24px; max-width: 520px; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 70px; }
+.shot {
+  position: relative; margin: 0; overflow: hidden; aspect-ratio: 16 / 10; background: #111;
+  &.wide { grid-column: 1 / -1; aspect-ratio: 21 / 8; }
+  img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1), filter .6s; filter: saturate(.9); }
+  &:hover img { transform: scale(1.05); filter: saturate(1.1); }
+  &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7, 4, 3, .85), transparent 45%); pointer-events: none; }
+  figcaption { position: absolute; left: 22px; bottom: 18px; z-index: 1; display: flex; gap: 14px; color: #fff; span { color: var(--lm-primary); } }
+}
+
+.pillars {
+  list-style: none; padding: 0; margin: 90px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw;
+  li { border-top: 1px solid #2a211b; padding-top: 26px; }
+  .num { color: var(--lm-primary); }
+  h3 { font-size: clamp(22px, 2vw, 32px); margin: 14px 0 12px; font-weight: 400; }
+  p { color: #9d958c; line-height: 1.7; font-size: 15px; margin: 0; }
+}
+
+/* ---------- Daya Pass ---------- */
+.daya {
+  position: relative; overflow: hidden; padding: 150px 6vw; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 6vw;
+  background: radial-gradient(ellipse at 75% 50%, rgba(247, 144, 9, .16), transparent 55%),
+              repeating-linear-gradient(135deg, #0b0806 0 18px, #120903 18px 36px);
+  border-top: 1px solid #1d1510; border-bottom: 1px solid #1d1510;
+}
+.file { position: relative; max-width: 620px; }
+.stamp {
+  position: absolute; top: -56px; right: 0; color: var(--lm-primary); border: 1px solid var(--lm-primary);
+  padding: 8px 14px; transform: rotate(4deg); opacity: .85;
+}
+dl { margin: 40px 0 30px; border-top: 1px solid #2a211b; }
+.row { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #2a211b; align-items: center; }
+dt { color: #8a8178; }
+dd { margin: 0; font-size: 17px; }
+.redact span {
+  display: inline-block; color: transparent; letter-spacing: -.05em; user-select: none;
+  background: linear-gradient(90deg, #1a120c 0%, #2b1c10 40%, #1a120c 80%) 0 0 / 300% 100%;
+  animation: scan 3.5s linear infinite;
+}
+@keyframes scan { to { background-position: -300% 0; } }
+.daya p { color: #bdb6ad; line-height: 1.8; max-width: 440px; margin: 0 0 30px; }
+
+.seal {
+  justify-self: center; width: min(32vw, 380px); aspect-ratio: 1; display: grid; place-items: center;
+  span {
+    width: 70%; aspect-ratio: 1; border: 1px solid var(--lm-primary); transform: rotate(45deg); display: grid; place-items: center;
+    box-shadow: 0 0 90px rgba(247, 144, 9, .22), inset 0 0 60px rgba(247, 144, 9, .08);
+    animation: breathe 6s ease-in-out infinite;
+  }
+  i { transform: rotate(-45deg); font-style: normal; color: var(--lm-primary); font-family: var(--lm-display); font-size: clamp(60px, 9vw, 140px); }
+}
+@keyframes breathe { 50% { box-shadow: 0 0 140px rgba(247, 144, 9, .35), inset 0 0 80px rgba(247, 144, 9, .14); } }
+
+@media (max-width: 900px) {
+  .gallery, .pillars, .daya { grid-template-columns: 1fr; }
+  .shot.wide { aspect-ratio: 16 / 10; }
+  .seal { width: 60vw; order: -1; }
+  .stamp { position: static; display: inline-block; margin-bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .redact span, .seal span { animation: none; }
+}
